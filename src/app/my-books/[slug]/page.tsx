@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft, BookOpen, Save } from 'lucide-react';
-import { InteractiveBookReader } from '@/components/InteractiveBookReader';
+import { InteractiveBookReader } from '@/components/features/books';
 import { addBookToMyBooks, loadBookBySlug } from '@/lib/bookLibrary';
 import { getSupabaseClient, isSupabaseConfigured } from '@/lib/supabaseClient';
 import type { BookCatalogItem } from '@/types/books';

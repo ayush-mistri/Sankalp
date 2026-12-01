@@ -236,4 +236,5 @@ export interface ResourceItem {
 }
 
 export * from './books';
-
+export * from './modals';
+export * from './personalNotes';

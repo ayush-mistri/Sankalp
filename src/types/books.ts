@@ -198,3 +198,117 @@ export interface BookReadingProgress {
   updatedAt: string;
 }
 
+export interface SavedBookNote {
+  id: string;
+  bookId: string;
+  chapterId: string;
+  noteText: string;
+  createdAt: string;
+}
+
+export interface PolityDiagramNode {
+  id: string;
+  labelEn: string;
+  labelGu: string;
+  detailEn: string;
+  detailGu: string;
+}
+
+export interface PolityComparisonTable {
+  titleEn: string;
+  titleGu: string;
+  headersEn: string[];
+  headersGu: string[];
+  rowsEn: string[][];
+  rowsGu: string[][];
+}
+
+export interface PolityChapterSection {
+  id: string;
+  headingEn: string;
+  headingGu: string;
+  simpleExplanationEn: string;
+  simpleExplanationGu: string;
+  importantPointsEn: string[];
+  importantPointsGu: string[];
+  realLifeExampleEn: string;
+  realLifeExampleGu: string;
+  keyTerms: string[];
+}
+
+export interface PolityMainsAnalysis {
+  coreDebateEn: string;
+  coreDebateGu: string;
+  detailedAnalysisEn: string[];
+  detailedAnalysisGu: string[];
+  keyArgumentsEn: string[];
+  keyArgumentsGu: string[];
+  challengesEn: string[];
+  challengesGu: string[];
+  wayForwardEn: string[];
+  wayForwardGu: string[];
+  answerFrameworkEn: {
+    question: string;
+    intro: string;
+    bodyPoints: string[];
+    conclusion: string;
+    modelAnswer: string;
+  };
+  answerFrameworkGu: {
+    question: string;
+    intro: string;
+    bodyPoints: string[];
+    conclusion: string;
+    modelAnswer: string;
+  };
+}
+
+export interface PolityChapterContent {
+  id: string;
+  chapterNumber: number;
+  partNumber: number;
+  partTitleEn: string;
+  partTitleGu: string;
+  titleEn: string;
+  titleGu: string;
+  readingTimeMinutes: number;
+  status: 'published' | 'planned';
+  examFocusEn: string;
+  examFocusGu: string;
+  sections: PolityChapterSection[];
+  diagramTitleEn?: string;
+  diagramTitleGu?: string;
+  diagramNodes?: PolityDiagramNode[];
+  comparisonTable?: PolityComparisonTable;
+  summaryPointsEn: string[];
+  summaryPointsGu: string[];
+  mainsAnalysis?: PolityMainsAnalysis;
+}
+
+export type SankalpChapter = PolityChapterContent;
+
+export interface SankalpBookDefinition {
+  id: string;
+  slug: string;
+  titleEn: string;
+  titleGu: string;
+  subtitleEn: string;
+  subtitleGu: string;
+  authorEn: string;
+  authorGu: string;
+  subject: 'polity' | 'history_heritage' | 'economy' | 'geography' | 'science_tech';
+  examIds: ('gpsc' | 'upsc')[];
+  language: 'bilingual';
+  descriptionEn: string;
+  descriptionGu: string;
+  referenceSourcesEn: string[];
+  referenceSourcesGu: string[];
+  parts: Array<{
+    partNumber: number;
+    titleEn: string;
+    titleGu: string;
+    chapterIds: string[];
+  }>;
+  chapters: PolityChapterContent[];
+}
+
