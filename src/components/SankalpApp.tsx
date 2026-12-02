@@ -261,7 +261,10 @@ export default function SankalpApp({ initialTab, initialLanguage }: SankalpAppPr
             )}
 
             {activeTab === 'current_affairs' && (
-              <CurrentAffairsView language={language} />
+              <CurrentAffairsView
+                language={language}
+                onGoToBooks={() => handleTabChange('books')}
+              />
             )}
 
             {activeTab === 'readiness' && (

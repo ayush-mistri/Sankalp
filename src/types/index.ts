@@ -203,21 +203,63 @@ export interface PYQQuestion {
   mainsAnswerFrameworkGu?: string;
 }
 
+export type CurrentAffairCategory = 'gujarat' | 'national' | 'international' | 'science_tech';
+export type CurrentAffairExamTarget = 'GPSC' | 'UPSC' | 'Both';
+export type CurrentAffairStage = 'Prelims' | 'Mains' | 'Both';
+
+export interface CurrentAffairMCQ {
+  id: string;
+  questionEn: string;
+  questionGu: string;
+  options: {
+    id: string;
+    textEn: string;
+    textGu: string;
+    isCorrect: boolean;
+  }[];
+  explanationEn: string;
+  explanationGu: string;
+}
+
 export interface CurrentAffairItem {
   id: string;
-  date: string;
+  date: string; // Display date e.g. '01 Dec 2026'
+  isoDate: string; // '2026-12-01' for sorting and filtering
+  monthKey: string; // '2026-12' for 12-month archive
+  monthLabelEn: string; // 'December 2026'
+  monthLabelGu: string; // 'ડિસેમ્બર ૨૦૨૬'
+  category: CurrentAffairCategory;
+  examTarget: CurrentAffairExamTarget;
+  stage: CurrentAffairStage;
+  gsPaper: 'GS-1' | 'GS-2' | 'GS-3' | 'GS-4';
   headlineEn: string;
   headlineGu: string;
-  gsPaper: 'GS-1' | 'GS-2' | 'GS-3';
   topicTagEn: string;
   topicTagGu: string;
-  summaryEn: string;
-  summaryGu: string;
-  prelimsAngleEn: string;
-  prelimsAngleGu: string;
-  mainsAngleEn: string;
-  mainsAngleGu: string;
-  imageUrl?: string;
+  // 10-part structured study material
+  whatHappenedEn: string;
+  whatHappenedGu: string;
+  whyInNewsEn: string;
+  whyInNewsGu: string;
+  detailedExplanationEn: string;
+  detailedExplanationGu: string;
+  importantFactsEn: string[];
+  importantFactsGu: string[];
+  staticGkConnectionEn: string;
+  staticGkConnectionGu: string;
+  relatedBookNameEn: string;
+  relatedBookNameGu: string;
+  gpscRelevanceEn: string;
+  gpscRelevanceGu: string;
+  upscRelevanceEn: string;
+  upscRelevanceGu: string;
+  prelimsMcqs: CurrentAffairMCQ[];
+  mainsQuestionEn: string;
+  mainsQuestionGu: string;
+  mainsHintsEn?: string;
+  mainsHintsGu?: string;
+  sourceName: string;
+  sourceUrl: string;
 }
 
 export interface ResourceItem {
